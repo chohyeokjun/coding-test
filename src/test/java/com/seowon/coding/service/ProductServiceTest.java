@@ -109,7 +109,7 @@ class ProductServiceTest {
 
     @Test
     void findProductsByCategory() {
-        when(productRepository.findByCategory("Electronics")).thenReturn(List.of(product1));
+        when(productRepository.findByCategory("Electronics")).thenReturn(Optional.of(List.of(product1)));
 
         List<Product> products = productService.findProductsByCategory("Electronics");
 
