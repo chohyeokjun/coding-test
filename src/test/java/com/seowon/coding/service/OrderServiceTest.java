@@ -5,6 +5,8 @@ import com.seowon.coding.domain.model.OrderItem;
 import com.seowon.coding.domain.model.Product;
 import com.seowon.coding.domain.repository.OrderRepository;
 import com.seowon.coding.domain.repository.ProductRepository;
+import com.seowon.coding.dto.OrderRequestDto;
+import com.seowon.coding.dto.OrderResponseDto;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -38,6 +40,7 @@ class OrderServiceTest {
     private Order order2;
     private Product product1;
     private Product product2;
+    private OrderRequestDto orderRequestDto;
 
     @BeforeEach
     void setUp() {
@@ -89,6 +92,9 @@ class OrderServiceTest {
                 .totalAmount(BigDecimal.valueOf(200.00))
                 .build();
         order2.addItem(item2);
+
+        orderRequestDto = new OrderRequestDto("John Doe", "john@example.com", Arrays.asList(1L, 2L),
+                Arrays.asList(2, 1));
     }
 
     @Test
@@ -142,10 +148,7 @@ class OrderServiceTest {
         when(productRepository.findById(2L)).thenReturn(Optional.of(product2));
         when(orderRepository.save(any(Order.class))).thenReturn(order1);
 
-        List<Long> productIds = Arrays.asList(1L, 2L);
-        List<Integer> quantities = Arrays.asList(2, 1);
-
-        Order placed = orderService.placeOrder("John Doe", "john@example.com", productIds, quantities);
+        OrderResponseDto placed = orderService.placeOrder(orderRequestDto);
 
         assertNotNull(placed);
         assertEquals("John Doe", placed.getCustomerName());
@@ -169,7 +172,8 @@ class OrderServiceTest {
                 new OrderProduct(2L, 1)
         );
 
-        Order placed = orderService.checkoutOrder("John Doe", "john@example.com", orderProducts, "SALE");
+        Order placed = orderService.checkoutOrder("John Doe", "john@example.com", orderProducts,
+                "SALE");
 
         assertNotNull(placed);
         assertEquals("John Doe", placed.getCustomerName());
