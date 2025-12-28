@@ -1,6 +1,8 @@
 package com.seowon.coding.controller;
 
 import com.seowon.coding.domain.model.Order;
+import com.seowon.coding.dto.OrderRequestDto;
+import com.seowon.coding.dto.OrderResponseDto;
 import com.seowon.coding.service.OrderService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -67,4 +69,13 @@ public class OrderController {
      * }
      */
     //
+
+    @PostMapping()
+    public ResponseEntity<OrderResponseDto> createOrder(
+            @RequestBody OrderRequestDto requestDto
+    ) {
+        OrderResponseDto orderResponseDto = orderService.placeOrder(requestDto);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(orderResponseDto);
+    }
 }
