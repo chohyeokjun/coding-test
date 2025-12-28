@@ -53,7 +53,7 @@ public class ProductService {
         // Repository를 사용하여 category 로 찾을 제품목록 제공
         return productRepository.findByCategory(category)
                 .orElseThrow(
-                        () -> new RuntimeException("Product not found with category: " + category));
+                        () -> new IllegalArgumentException("Product not found with category: " + category));
     }
 
     /**
