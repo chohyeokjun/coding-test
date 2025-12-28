@@ -10,6 +10,8 @@ import com.seowon.coding.domain.repository.ProcessingStatusRepository;
 import com.seowon.coding.domain.repository.ProductRepository;
 import com.seowon.coding.dto.OrderRequestDto;
 import com.seowon.coding.dto.OrderResponseDto;
+import java.util.HashMap;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
@@ -150,9 +152,15 @@ public class OrderService {
                 .build();
 
         BigDecimal subtotal = BigDecimal.ZERO;
+
+        Map<Long, Integer> map = new HashMap<>();
         for (OrderProduct req : orderProducts) {
-            Long pid = req.getProductId();
-            int qty = req.getQuantity();
+            map.put(req.getProductId(), req.getQuantity());
+        }
+
+        for (Map.Entry<Long, Integer> req : map.entrySet()) {
+            Long pid = req.getKey();
+            int qty = req.getValue();
 
             Product product = productRepository.findById(pid)
                     .orElseThrow(() -> new IllegalArgumentException("Product not found: " + pid));
