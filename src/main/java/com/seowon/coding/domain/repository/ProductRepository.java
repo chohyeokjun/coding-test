@@ -16,5 +16,4 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     
     List<Product> findByStockQuantityGreaterThan(int minStock);
 
-    boolean existsByCategory(String category);
 }
